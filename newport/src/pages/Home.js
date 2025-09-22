@@ -1,5 +1,6 @@
 import React from 'react';
 import spinnyVideo from '../assets/spinny.mp4';
+import './styles/home.css';
 
 function Home() {
     return (
@@ -8,8 +9,10 @@ function Home() {
                 <div className='video-wrapper'>
                     <video autoPlay loop muted className='enter-video' src={spinnyVideo}/>
                 </div>
-                <div className='video-wrapper'>
-                    <video autoPlay loop muted className='enter-video' src={spinnyVideo}/>
+                <div className='side-selector'>
+                    <div className='selector-wrapper'>
+                        
+                    </div>
                 </div>
             </div>
         </div>
