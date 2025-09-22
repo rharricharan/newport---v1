@@ -1,0 +1,28 @@
+.page-wrapper {
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.flex-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 16px;
+}
+
+.video-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.enter-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
