@@ -28,6 +28,11 @@ function Home() {
                             </div>
                             <Clock />
                         </div>
+                        <div className='selector-bio'>
+                            <p>
+                                An award winning UX/Product Designer crafting interfaces that are impactful and feel natural. Currently a Product Designer at <span><a className='asmallstudio-tag' href='https://www.asmallstudio.com/' target='_blank' rel='noopener noreferrer'>a small studio®</a></span>, previously led UX at The Maryland School for the Blind and has designed for BMW, Tesla, Verizon, and more.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>

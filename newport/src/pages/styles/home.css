@@ -93,9 +93,10 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 14px;
     padding: 8px 12px;
-    background-color: rgba(0, 0, 0, 0.05);
+    background-color: rgba(0, 122, 255, 0.5);
+    backdrop-filter: blur(5px);
     border-radius: 16px;
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255,255, 1);
     opacity: 0;
     transform: translateY(10px);
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -112,5 +113,34 @@ a {
     padding: 8px 16px;
     cursor: pointer;
     background-color: rgba(0, 0, 0, 0.09);
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.selector-bio {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+}
+
+.asmallstudio-tag {
+    color: #007AFF;
+    font-weight: 500;
+}
+
+.asmallstudio-tag:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.selector-bio p {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.53px;
+    line-height: 140%;
+    font-size: 16px;
     color: rgba(0, 0, 0, 0.9);
 }
