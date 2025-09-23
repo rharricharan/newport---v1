@@ -1,14 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Clock.css';
 
 function Clock() {
     const [currentTime, setCurrentTime] = useState(new Date());
     const [showDropdown, setShowDropdown] = useState(false);
+    const [dropdownAnimation, setDropdownAnimation] = useState('');
+    const dropdownRef = useRef(null);
+    const clockRef = useRef(null);
     const [settings, setSettings] = useState({
         timeFormat: '12h', // 12h or 24h
         showSeconds: false,
         theme: 'light',    // light or dark
-        clockSize: 'medium' // small, medium, large
+        clockSize: 'small' // small, medium, large
     });
 
     // Update time every second
@@ -21,6 +24,27 @@ function Clock() {
             clearInterval(timer);
         };
     }, []);
+
+    // Handle click outside to close dropdown
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (dropdownRef.current && 
+                !dropdownRef.current.contains(event.target) && 
+                !clockRef.current.contains(event.target)) {
+                closeDropdown();
+            }
+        }
+
+        // Add event listener when dropdown is shown
+        if (showDropdown) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+        
+        // Clean up the event listener
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [showDropdown]);
 
     const formatTime = () => {
         // Convert to EST
@@ -43,8 +67,24 @@ function Clock() {
         return timeString;
     };
 
+    const openDropdown = () => {
+        setDropdownAnimation('dropdown-enter');
+        setShowDropdown(true);
+    };
+
+    const closeDropdown = () => {
+        setDropdownAnimation('dropdown-exit');
+        setTimeout(() => {
+            setShowDropdown(false);
+        }, 300); // Match this with CSS animation duration
+    };
+
     const toggleDropdown = () => {
-        setShowDropdown(!showDropdown);
+        if (showDropdown) {
+            closeDropdown();
+        } else {
+            openDropdown();
+        }
     };
 
     const updateSetting = (key, value) => {
@@ -56,12 +96,19 @@ function Clock() {
 
     return (
         <div className='clock-container'>
-            <a onClick={toggleDropdown} className={`selector-header-link clock-display ${settings.clockSize}`}>
+            <a 
+                ref={clockRef}
+                onClick={toggleDropdown} 
+                className={`selector-header-link clock-display ${settings.clockSize} ${showDropdown ? 'active-clock' : ''}`}
+            >
                 {formatTime()}
             </a>
             
             {showDropdown && (
-                <div className='settings-dropdown'>
+                <div 
+                    ref={dropdownRef} 
+                    className={`settings-dropdown ${dropdownAnimation}`}
+                >
                     <div className='setting-item'>
                         <span>Time Format</span>
                         <div className='setting-options'>

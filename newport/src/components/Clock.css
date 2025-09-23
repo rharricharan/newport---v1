@@ -8,10 +8,16 @@
     font-family: 'Inter', sans-serif;
     cursor: pointer;
     transition: all 0.2s ease;
+    position: relative;
 }
 
 .clock-display:hover {
     opacity: 0.8;
+    transform: translateY(-1px);
+}
+
+.clock-display.active-clock {
+    color: rgba(0, 0, 0, 0.9);
 }
 
 .clock-display.small {
@@ -19,11 +25,11 @@
 }
 
 .clock-display.medium {
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .clock-display.large {
-    font-size: 24px;
+    font-size: 18px;
 }
 
 /* Dropdown Styles */
@@ -32,12 +38,46 @@
     top: 100%;
     right: 0;
     width: 250px;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     padding: 16px;
     margin-top: 8px;
     z-index: 100;
+    transform-origin: top right;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animation classes */
+.dropdown-enter {
+    animation: dropdownEnter 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.dropdown-exit {
+    animation: dropdownExit 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+@keyframes dropdownEnter {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes dropdownExit {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
 }
 
 .setting-item {
@@ -76,7 +116,6 @@
 }
 
 .setting-options button.active {
-    background-color: #007bff;
+    background-color: rgba(0, 0, 0, 0.9);
     color: white;
-    border-color: #007bff;
 }
